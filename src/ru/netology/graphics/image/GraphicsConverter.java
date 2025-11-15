@@ -63,22 +63,24 @@ public class GraphicsConverter implements TextGraphicsConverter {
         }
 
         // Вычисляем новые размеры с учётом максимальных ограничений
-        int newWidth = originalWidth;
-        int newHeight = originalHeight;
+        // Вычисляем масштаб для ширины и высоты отдельно
+        double widthScale = 1.0;
+        double heightScale = 1.0;
         
-        // Если ширина превышает максимум, уменьшаем пропорционально
-        if (newWidth > maxWidth) {
-            double scale = (double) maxWidth / newWidth;
-            newWidth = maxWidth;
-            newHeight = (int) (newHeight * scale);
+        if (originalWidth > maxWidth) {
+            widthScale = (double) maxWidth / originalWidth;
         }
         
-        // Если высота превышает максимум, уменьшаем пропорционально
-        if (newHeight > maxHeight) {
-            double scale = (double) maxHeight / newHeight;
-            newHeight = maxHeight;
-            newWidth = (int) (newWidth * scale);
+        if (originalHeight > maxHeight) {
+            heightScale = (double) maxHeight / originalHeight;
         }
+        
+        // Берём минимальный масштаб, чтобы соблюсти оба ограничения
+        double scale = Math.min(widthScale, heightScale);
+        
+        // Вычисляем новые размеры с учётом масштаба
+        int newWidth = (int) (originalWidth * scale);
+        int newHeight = (int) (originalHeight * scale);
 
         // Масштабируем изображение
         Image scaledImage = img.getScaledInstance(newWidth, newHeight, BufferedImage.SCALE_SMOOTH);
