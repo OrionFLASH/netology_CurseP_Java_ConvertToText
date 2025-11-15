@@ -54,8 +54,11 @@ public class GraphicsConverter implements TextGraphicsConverter {
         int originalWidth = img.getWidth();
         int originalHeight = img.getHeight();
         
-        // Вычисляем соотношение сторон
-        double ratio = (double) originalWidth / originalHeight;
+        // Вычисляем соотношение сторон (берём максимальное из width/height и height/width)
+        double ratio = Math.max(
+            (double) originalWidth / originalHeight,
+            (double) originalHeight / originalWidth
+        );
         
         // Проверяем максимально допустимое соотношение сторон
         if (ratio > maxRatio) {
